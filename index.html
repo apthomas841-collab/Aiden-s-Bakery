@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aiden's Bakery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ===================== TOP BAR ===================== -->
+
+<div class="announcement">
+
+    🚚 Local Delivery Available in Lake Orion, Oxford & Clarkston • Fresh Baked Daily
+
+</div>
+
+<!-- ===================== HEADER ===================== -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <img src="images/logo.png" alt="Aiden's Bakery Logo">
+
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+    <div class="cart-icon">
+
+        🛒 <span id="cart-count">0</span>
+
+    </div>
+
+</header>
+
+<!-- ===================== HERO ===================== -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <h1>Aiden's Bakery</h1>
+
+<p>I believe the best baked goods start with quality ingredients and are made from scratch every day. I bake artisan breads, cookies, and seasonal treats with care and attention to detail. Every recipe is made with quality ingredients and baked with passion.</p>
+
+
+<p class="disclaimer">
+  <strong>Disclaimer:</strong> Made in a home kitchen that has not been inspected by the Michigan Department of Agriculture & Rural Development. These products may contain common allergens, including wheat, milk, eggs, soy, peanuts, and tree nuts.
+</p>
+
+
+
+        <a href="#menu" class="hero-btn">
+
+            Shop Now
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ===================== MENU ===================== -->
+
+<section id="menu" class="menu">
+
+<h2>Our Bakery Menu</h2>
+
+<!-- Cookies -->
+
+<h3 class="section-title">Cookies</h3>
+
+<div class="products">
+
+<div class="product-card">
+
+<img src="images/chocolate-chip.jpg">
+
+<span class="badge">Best Seller</span>
+
+<h3>Chocolate Chip Cookie</h3>
+
+<p>
+
+Large bakery-style cookie loaded with premium chocolate chunks.
+
+</p>
+
+<div class="price">$4.50</div>
+
+<button onclick="addItem('Chocolate Chip Cookie',4.50)">
+Add to Cart
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="images/snickerdoodle.jpg">
+
+<h3>Snickerdoodle</h3>
+
+<p>
+
+Soft cinnamon sugar cookie with a chewy center.
+
+</p>
+
+<div class="price">$4.00</div>
+
+<button onclick="addItem('Snickerdoodle',4)">
+Add to Cart
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="images/oatmeal-raisin.jpg">
+
+<h3>Oatmeal Raisin</h3>
+
+<p>
+
+Classic oatmeal raisin cookie baked fresh daily.
+
+</p>
+
+<div class="price">$4.00</div>
+
+<button onclick="addItem('Oatmeal Raisin',4)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Bread -->
+
+<h3 class="section-title">Fresh Bread</h3>
+
+<div class="products">
+
+<div class="product-card">
+
+<img src="images/sourdough.jpg">
+
+<h3>Sourdough Bread</h3>
+
+<p>
+
+Handcrafted artisan sourdough with a crisp crust.
+
+</p>
+
+<div class="price">$8.00</div>
+
+<button onclick="addItem('Sourdough Bread',8)">
+Add to Cart
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img src="images/white-bread.jpg">
+
+<h3>Homemade White Bread</h3>
+
+<p>
+
+Soft homemade loaf perfect for sandwiches and toast.
+
+</p>
+
+<div class="price">$6.50</div>
+
+<button onclick="addItem('White Bread',6.5)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================== CHECKOUT ===================== -->
+
+<section id="checkout">
+
+<h2>Checkout</h2>
+
+<div class="checkout-grid">
+
+<div class="cart">
+
+<h3>Your Cart</h3>
+
+<div id="cart-items"></div>
+
+<h3 id="total">$0.00</h3>
+
+</div>
+
+<div class="checkout-form">
+
+<h3>Customer Information</h3>
+
+<input
+type="text"
+id="customerName"
+placeholder="Full Name">
+
+<input
+type="tel"
+id="customerPhone"
+placeholder="Phone Number">
+
+<label>
+
+Pickup or Delivery
+
+</label>
+
+<select id="orderType">
+
+<option value="pickup">
+
+Pickup
+
+</option>
+
+<option value="delivery">
+
+Delivery
+
+</option>
+
+</select>
+
+<label>
+
+Delivery City
+
+</label>
+
+<select id="city">
+
+<option>Lake Orion</option>
+
+<option>Oxford</option>
+
+<option>Clarkston</option>
+
+</select>
+
+<p>
+
+Delivery Fee:
+
+<span id="deliveryFee">
+
+$0.00
+
+</span>
+
+</p>
+
+<h3>
+
+Grand Total
+
+<span id="grandTotal">
+
+$0.00
+
+</span>
+
+</h3>
+
+<button class="checkout-button" onclick="checkout()">
+
+Complete Order
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================== SCHEDULE ===================== -->
+
+<section id="schedule">
+
+<h2>Weekly Baking Schedule</h2>
+
+<div class="schedule">
+
+<div>
+
+<h3>Monday</h3>
+
+<p>Cookies</p>
+
+</div>
+
+<div>
+
+<h3>Wednesday</h3>
+
+<p>Fresh Bread</p>
+
+</div>
+
+<div>
+
+<h3>Friday</h3>
+
+<p>Cookies & Bread</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>
+
+📍 Serving Lake Orion, Oxford & Clarkston
+
+</p>
+
+<p>
+
+📞 248-938-9223
+
+</p>
+
+<p>
+
+✉️ apthomas841@gmail.com
+
+</p>
+
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+
+<footer>
+
+<img src="images/logo.png">
+
+<h3>Aiden's Bakery</h3>
+
+<p>
+
+Made With Quality Ingredients
+
+</p>
+
+<p>
+
+© 2026 Aiden's Bakery
+
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
